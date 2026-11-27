@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mysteries of Universe</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #050817;
+  color: white;
+  line-height: 1.6;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #090e20;
+  border-bottom: 1px solid #26345a;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #75caff;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #75caff;
+}
+
+.hero {
+  min-height: 480px;
+  padding: 90px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 50%,
+    #263c79 0%, #111b3d 35%,
+    #050817 75%);
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  line-height: 1.15;
+  color: #8bd5ff;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 650px;
+  color: #d2dcf5;
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  background: #2479d8;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #429bff;
+}
+
+section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  color: #8bd5ff;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #aab8d5;
+  margin-bottom: 30px;
+}
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 25px;
+  padding: 14px;
+  border-radius: 25px;
+  border: 1px solid #405580;
+  background: #101a32;
+  color: white;
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  padding: 25px;
+  background: #101a32;
+  border: 1px solid #293e67;
+  border-radius: 16px;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #75caff;
+}
+
+.card .emoji {
+  font-size: 42px;
+}
+
+.card h3 {
+  color: #8bd5ff;
+  margin: 12px 0;
+}
+
+.card p {
+  color: #c2cce0;
+  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  color: #9be8c1;
+  font-size: 11px;
+  margin-top: 12px;
+  border: 1px solid #35785f;
+  border-radius: 20px;
+  padding: 3px 9px;
+}
+
+.lab {
+  text-align: center;
+  background: #0a1024;
+}
+
+.lab p {
+  color: #c2cce0;
+  margin: 15px auto 25px;
+  max-width: 600px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #090e20;
+  color: #9eacc8;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+  nav {
+    text-align: center;
+  }
+  nav a {
+    display: inline-block;
+    margin: 5px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌌 TMU</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#mysteries">Mysteries</a>
+    <a href="#lab">Simulation Lab</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <h1>THE MYSTERIES<br>OF UNIVERSE</h1>
+  <p>
+    Discover the secrets of black holes, galaxies,
+    dark matter, wormholes and the unknown cosmos.
+  </p>
+  <a class="btn" href="#mysteries">EXPLORE THE UNKNOWN</a>
+</section>
+
+<section id="mysteries">
+  <h2 class="section-title">Cosmic Mysteries</h2>
+  <p class="section-subtitle">
+    Explore some of the biggest questions in astronomy.
+  </p>
+
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Search a universe mystery..."
+    aria-label="Search mysteries"
+  >
+
+  <div class="grid" id="cards">
+
+    <article class="card">
+      <div class="emoji">🕳️</div>
+      <h3>Black Holes</h3>
+      <p>
+        Explore regions of space where gravity is
+        so strong that even light cannot escape.
+      </p>
+      <span class="tag">Established science</span>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌑</div>
+      <h3>Dark Matter</h3>
+      <p>
+        Discover the invisible matter that scientists
+        infer from its gravitational effects.
+      </p>
+      <span class="tag">Active research</span>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌀</div>
+      <h3>Wormholes</h3>
+      <p>
+        Could theoretical tunnels through spacetime
+        connect distant regions of the universe?
+      </p>
+      <span class="tag">Theoretical</span>
+    </article>
+
+    <article class="card">
+      <div class="emoji">✨</div>
+      <h3>Big Bang</h3>
+      <p>
+        Investigate the early hot, dense state
+        of our expanding universe.
+      </p>
+      <span class="tag">Established science</span>
+    </article>
+
+    <article class="card">
+      <div class="emoji">👽</div>
+      <h3>Alien Life</h3>
+      <p>
+        Could life exist somewhere beyond Earth?
+        Scientists are searching for clues.
+      </p>
+      <span class="tag">Open question</span>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🌌</div>
+      <h3>Multiverse</h3>
+      <p>
+        Could our universe be one of many?
+        Explore this fascinating hypothesis.
+      </p>
+      <span class="tag">Speculative</span>
+    </article>
+
+    <article class="card">
+      <div class="emoji">⏳</div>
+      <h3>Time Travel</h3>
+      <p>
+        Explore time dilation and what relativity
+        tells us about the passage of time.
+      </p>
+      <span class="tag">Physics research</span>
+    </article>
+
+    <article class="card">
+      <div class="emoji">⭐</div>
+      <h3>Neutron Stars</h3>
+      <p>
+        Discover incredibly dense stellar remnants
+        left behind by some massive stars.
+      </p>
+      <span class="tag">Established science</span>
+    </article>
+
+  </div>
+  <p id="empty" hidden style="text-align:center;margin-top:20px;">
+    No matching mysteries found.
+  </p>
+</section>
+
+<section class="lab" id="lab">
+  <h2 class="section-title">🚀 Simulation Laboratory</h2>
+  <p>
+    Enter the world of interactive science.
+    Our upcoming laboratory will feature 2D
+    experiments and 3D cosmic exploration.
+  </p>
+  <button class="btn" onclick="alert('The Simulation Lab is coming soon!')">
+    ENTER THE LAB
+  </button>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About TMU</h2>
+  <p class="section-subtitle">
+    A space exploration project dedicated to learning
+    about astronomy, physics and the mysteries of our cosmos.
+    Discover. Explore. Understand the Unknown.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  © 2026 THE MYSTERIES OF UNIVERSE |
+  Explore beyond the limits.
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = [...document.querySelectorAll(".card")];
+const empty = document.getElementById("empty");
+
+search.addEventListener("input", () => {
+  const query = search.value.toLowerCase();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const match = card.innerText.toLowerCase().includes(query);
+    card.hidden = !match;
+    if (match) visible++;
+  });
+
+  empty.hidden = visible !== 0;
+});
+</script>
+
+</body>
+</html>
