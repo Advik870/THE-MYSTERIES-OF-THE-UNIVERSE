@@ -370,6 +370,22 @@ search.addEventListener("input", () => {
 
   empty.hidden = visible !== 0;
 });
+  
+cards.forEach(card => {
+  card.style.cursor = "pointer";
+
+  card.addEventListener("click", () => {
+    const title = card.querySelector("h3").innerText;
+    const description = card.querySelector("p").innerText;
+
+    alert(
+      "🌌 " + title +
+      "\n\n" + description +
+      "\n\nMore information coming soon!"
+    );
+  });
+});
+
 </script>
 
 </body>
