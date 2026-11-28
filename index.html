@@ -371,6 +371,18 @@ search.addEventListener("input", () => {
   empty.hidden = visible !== 0;
 });
   
+const popup = document.createElement("div");
+
+popup.style.cssText = `
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+`;
+
 cards.forEach(card => {
   card.style.cursor = "pointer";
 
@@ -378,11 +390,36 @@ cards.forEach(card => {
     const title = card.querySelector("h3").innerText;
     const description = card.querySelector("p").innerText;
 
-    alert(
-      "🌌 " + title +
-      "\n\n" + description +
-      "\n\nMore information coming soon!"
-    );
+    popup.innerHTML = `
+      <div style="
+        background: #10152f;
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        max-width: 500px;
+        width: 85%;
+        text-align: center;
+        border: 1px solid #8b5cf6;
+      ">
+        <h2 style="color:#a78bfa;">🌌 ${title}</h2>
+        <p>${description}</p>
+        <p>More mysteries of the universe are waiting to be discovered!</p>
+        <button id="closePopup" style="
+          padding: 12px 25px;
+          background: #8b5cf6;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+        ">Close</button>
+      </div>
+    `;
+
+    document.body.appendChild(popup);
+
+    document.getElementById("closePopup").addEventListener("click", () => {
+      popup.remove();
+    });
   });
 });
 
